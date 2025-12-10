@@ -1,0 +1,19 @@
+# Stage 1: Build Stage - Use a secure, slim Python base image
+FROM python:3.9-slim
+
+ENV PYTHONUNBUFFERED 1
+ENV APP_HOME /app
+WORKDIR $APP_HOME
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the entire project
+COPY . $APP_HOME
+
+# Expose the port 8080 for Cloud Run
+EXPOSE 8080
+
+# Command to run the Streamlit app when the container starts.
+# Streamlit will listen on the container's port 8080.
+CMD ["streamlit", "run", "frontend/streamlit_app.py", "--server.port", "8080", "--server.address", "0.0.0.0"]
